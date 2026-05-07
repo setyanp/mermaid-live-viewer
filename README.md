@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# Mermaid Live View
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small browser app for writing Mermaid syntax, previewing the generated diagram live, and downloading the result as an SVG or PNG image.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Mermaid text input with a live debounced preview
+- Readable syntax errors without breaking the current preview
+- Download rendered diagrams as SVG
+- Download rendered diagrams as PNG
+- Built with React, TypeScript, Vite, Yarn, Tailwind CSS, and Mermaid
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js
+- Yarn classic
 
-## Expanding the ESLint configuration
+This project was built with Node `24.11.1` and Yarn `1.22.22`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Install dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+yarn
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the local dev server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```powershell
+yarn dev --host 127.0.0.1 --port 5173
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open the local URL printed by Vite, usually:
+
+```text
+http://127.0.0.1:5173/
+```
+
+## Scripts
+
+- `yarn dev` starts the Vite dev server.
+- `yarn build` type-checks and builds the production app.
+- `yarn lint` runs ESLint.
+- `yarn preview` serves the production build locally.
+
+## Usage
+
+1. Enter Mermaid syntax in the editor.
+2. Wait briefly for the live preview to update.
+3. Use `Download SVG` or `Download PNG` once the diagram renders successfully.
+
+Invalid Mermaid syntax appears as an inline error message. The last valid preview stays visible until the text renders successfully again.
+
+## Build
+
+Create a production build:
+
+```powershell
+yarn build
+```
+
+Preview the production build:
+
+```powershell
+yarn preview
 ```
